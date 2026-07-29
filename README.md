@@ -6,6 +6,9 @@ Markdown). Desenvolvida como exercício da **Aula 9 — Estruturas de
 Repositórios, Branches, Tags e Submódulos**, para ser consumida por
 outros projetos via `git submodule add`.
 
+- Repositório: https://github.com/LucasMadureiro/conversor-de-arquivos
+- App de exemplo que consome esta lib: https://github.com/LucasMadureiro/conversor-app
+
 ## Funcionalidades
 
 | Função | Descrição |
@@ -22,14 +25,14 @@ outros projetos via `git submodule add`.
 
 ### Opção 1 — `pip` direto
 ```bash
-git clone https://github.com/<seu-usuario>/conversor-de-arquivos.git
+git clone https://github.com/LucasMadureiro/conversor-de-arquivos.git
 cd conversor-de-arquivos
 pip install -e .
 ```
 
 ### Opção 2 — Como submódulo Git (recomendado para este exercício)
 ```bash
-git submodule add https://github.com/<seu-usuario>/conversor-de-arquivos.git lib/conversor-de-arquivos
+git submodule add https://github.com/LucasMadureiro/conversor-de-arquivos.git lib/conversor-de-arquivos
 git submodule update --init --recursive
 ```
 ```python
@@ -60,6 +63,7 @@ pdf2image
 openpyxl
 markdown
 Pillow
+pdf2docx
 ```
 Instale com `pip install -r requirements.txt`.
 
@@ -79,10 +83,10 @@ Além disso:
 ```bash
 python3 tests/test_conversor.py
 ```
-(Os testes cobrem as conversões de dados tabulares/texto, que não
-dependem de binários externos. `docx_to_pdf` e `pdf_to_images` foram
-validadas manualmente, já que dependem de LibreOffice/Poppler
-instalados na máquina.)
+(8 testes automatizados cobrem CSV↔JSON/XLSX, Markdown→HTML e
+image_to_pdf/pdf_to_docx, que não dependem de binários externos.
+`docx_to_pdf` e `pdf_to_images` foram validadas manualmente, já que
+dependem de LibreOffice/Poppler instalados na máquina.)
 
 ## Versionamento e branches
 
