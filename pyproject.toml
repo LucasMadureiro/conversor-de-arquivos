@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "conversor-de-arquivos"
+version = "1.0.0"
+description = "Biblioteca de conversao de arquivos do dia a dia: Word para PDF, PDF para imagens, CSV para JSON/XLSX, Markdown para HTML"
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "MIT" }
+authors = [{ name = "Aluno Turma" }]
+dependencies = [
+    "pdf2image>=1.16",
+    "openpyxl>=3.1",
+    "markdown>=3.5",
+    "Pillow>=10.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["conversor*"]

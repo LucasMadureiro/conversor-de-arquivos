@@ -1,0 +1,83 @@
+# conversor-de-arquivos
+
+Biblioteca Python para as conversões de arquivo mais comuns no dia a
+dia: Word ↔ PDF ↔ imagens, e dados tabulares/texto (CSV, JSON, XLSX,
+Markdown). Desenvolvida como exercício da **Aula 9 — Estruturas de
+Repositórios, Branches, Tags e Submódulos**, para ser consumida por
+outros projetos via `git submodule add`.
+
+## Funcionalidades
+
+| Função | Descrição |
+|---|---|
+| `docx_to_pdf(caminho, pasta_saida=None)` | Word (.docx/.pptx/.xlsx) → PDF |
+| `pdf_to_images(caminho, pasta_saida=None, formato="jpeg", dpi=150)` | PDF → uma imagem JPEG/PNG por página |
+| `csv_to_json(caminho, caminho_saida=None)` | CSV → JSON |
+| `csv_to_xlsx(caminho, caminho_saida=None)` | CSV → planilha XLSX |
+| `markdown_to_html(caminho, caminho_saida=None)` | Markdown → HTML |
+
+## Instalação
+
+### Opção 1 — `pip` direto
+```bash
+git clone https://github.com/<seu-usuario>/conversor-de-arquivos.git
+cd conversor-de-arquivos
+pip install -e .
+```
+
+### Opção 2 — Como submódulo Git (recomendado para este exercício)
+```bash
+git submodule add https://github.com/<seu-usuario>/conversor-de-arquivos.git lib/conversor-de-arquivos
+git submodule update --init --recursive
+```
+```python
+import sys
+sys.path.append("lib/conversor-de-arquivos")
+from conversor import docx_to_pdf, pdf_to_images, csv_to_json
+```
+
+## Uso rápido
+
+```python
+from conversor import docx_to_pdf, pdf_to_images, csv_to_json, csv_to_xlsx, markdown_to_html
+
+docx_to_pdf("relatorio.docx")                      # -> relatorio.pdf
+pdf_to_images("relatorio.pdf", formato="jpeg")      # -> ['relatorio_pagina_1.jpg', ...]
+csv_to_json("dados.csv")                            # -> dados.json
+csv_to_xlsx("dados.csv")                            # -> dados.xlsx
+markdown_to_html("README.md")                       # -> README.html
+```
+
+## Dependências
+
+```
+pdf2image
+openpyxl
+markdown
+Pillow
+```
+Instale com `pip install -r requirements.txt`.
+
+Além disso:
+- `docx_to_pdf` requer o **LibreOffice** instalado (`soffice` no PATH).
+- `pdf_to_images` requer o **Poppler** (`pdftoppm` no PATH) — no Ubuntu/Debian: `sudo apt install poppler-utils`; no Mac: `brew install poppler`.
+
+## Rodando os testes
+
+```bash
+python3 tests/test_conversor.py
+```
+(Os testes cobrem as conversões de dados tabulares/texto, que não
+dependem de binários externos. `docx_to_pdf` e `pdf_to_images` foram
+validadas manualmente, já que dependem de LibreOffice/Poppler
+instalados na máquina.)
+
+## Versionamento e branches
+
+Segue [Versionamento Semântico](https://semver.org/lang/pt-BR/) e o
+modelo **Gitflow** (`main`, `develop`, `feature/*`), com releases
+marcadas por tags anotadas (`git tag -a`).
+
+## Licença
+
+MIT
