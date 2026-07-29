@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "conversor-de-arquivos"
-version = "1.0.0"
+version = "1.1.0"
 description = "Biblioteca de conversao de arquivos do dia a dia: Word para PDF, PDF para imagens, CSV para JSON/XLSX, Markdown para HTML"
 readme = "README.md"
 requires-python = ">=3.8"
