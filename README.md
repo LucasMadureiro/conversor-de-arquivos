@@ -12,6 +12,8 @@ outros projetos via `git submodule add`.
 |---|---|
 | `docx_to_pdf(caminho, pasta_saida=None)` | Word (.docx/.pptx/.xlsx) → PDF |
 | `pdf_to_images(caminho, pasta_saida=None, formato="jpeg", dpi=150)` | PDF → uma imagem JPEG/PNG por página |
+| `pdf_to_docx(caminho, caminho_saida=None)` | PDF → Word (.docx) editável |
+| `image_to_pdf(caminhos, caminho_saida=None)` | Uma ou várias imagens → um único PDF |
 | `csv_to_json(caminho, caminho_saida=None)` | CSV → JSON |
 | `csv_to_xlsx(caminho, caminho_saida=None)` | CSV → planilha XLSX |
 | `markdown_to_html(caminho, caminho_saida=None)` | Markdown → HTML |
@@ -39,13 +41,16 @@ from conversor import docx_to_pdf, pdf_to_images, csv_to_json
 ## Uso rápido
 
 ```python
-from conversor import docx_to_pdf, pdf_to_images, csv_to_json, csv_to_xlsx, markdown_to_html
+from conversor import docx_to_pdf, pdf_to_images, pdf_to_docx, image_to_pdf, csv_to_json, csv_to_xlsx, markdown_to_html
 
-docx_to_pdf("relatorio.docx")                      # -> relatorio.pdf
-pdf_to_images("relatorio.pdf", formato="jpeg")      # -> ['relatorio_pagina_1.jpg', ...]
-csv_to_json("dados.csv")                            # -> dados.json
-csv_to_xlsx("dados.csv")                            # -> dados.xlsx
-markdown_to_html("README.md")                       # -> README.html
+docx_to_pdf("relatorio.docx")                       # -> relatorio.pdf
+pdf_to_images("relatorio.pdf", formato="jpeg")       # -> ['relatorio_pagina_1.jpg', ...]
+pdf_to_docx("relatorio.pdf")                         # -> relatorio.docx (editável)
+image_to_pdf("foto.jpg")                             # -> foto.pdf
+image_to_pdf(["pag1.jpg", "pag2.jpg"], "livro.pdf")  # -> livro.pdf (múltiplas páginas)
+csv_to_json("dados.csv")                             # -> dados.json
+csv_to_xlsx("dados.csv")                             # -> dados.xlsx
+markdown_to_html("README.md")                        # -> README.html
 ```
 
 ## Dependências

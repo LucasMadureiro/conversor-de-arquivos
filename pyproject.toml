@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "conversor-de-arquivos"
-version = "1.1.0"
-description = "Biblioteca de conversao de arquivos do dia a dia: Word para PDF, PDF para imagens, CSV para JSON/XLSX, Markdown para HTML"
+version = "1.2.0"
+description = "Biblioteca de conversao de arquivos do dia a dia: Word para PDF, PDF para imagens, PDF para Word, imagem para PDF, CSV para JSON/XLSX, Markdown para HTML"
 readme = "README.md"
 requires-python = ">=3.8"
 license = { text = "MIT" }
@@ -15,6 +15,7 @@ dependencies = [
     "openpyxl>=3.1",
     "markdown>=3.5",
     "Pillow>=10.0",
+    "pdf2docx>=0.5.6",
 ]
 
 [tool.setuptools.packages.find]
