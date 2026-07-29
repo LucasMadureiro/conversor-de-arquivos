@@ -113,3 +113,85 @@ def pdf_to_images(caminho_pdf: str, pasta_saida: str = None, formato: str = "jpe
         caminhos_gerados.append(caminho_saida)
 
     return caminhos_gerados
+
+
+def pdf_to_docx(caminho_pdf: str, caminho_saida: str = None) -> str:
+    """Converte um PDF em um documento Word (.docx) editável, preservando
+    parágrafos, tabelas e formatação básica na medida do possível.
+
+    Usa a biblioteca `pdf2docx` (Python puro — não depende de LibreOffice
+    nem de Word instalado).
+
+    Retorna o caminho do .docx gerado.
+
+    Exemplo:
+        >>> pdf_to_docx("relatorio.pdf")
+        'relatorio.docx'
+    """
+    if not os.path.isfile(caminho_pdf):
+        raise FileNotFoundError(f"Arquivo não encontrado: {caminho_pdf}")
+
+    try:
+        from pdf2docx import Converter
+    except ImportError as exc:
+        raise RuntimeError(
+            "Dependência 'pdf2docx' não instalada. Rode: pip install pdf2docx"
+        ) from exc
+
+    caminho_saida = caminho_saida or os.path.splitext(caminho_pdf)[0] + ".docx"
+    pasta_saida = os.path.dirname(os.path.abspath(caminho_saida))
+    os.makedirs(pasta_saida, exist_ok=True)
+
+    conversor = Converter(caminho_pdf)
+    try:
+        conversor.convert(caminho_saida)
+    finally:
+        conversor.close()
+
+    if not os.path.isfile(caminho_saida):
+        raise RuntimeError("Conversão concluída, mas o DOCX de saída não foi encontrado.")
+
+    return caminho_saida
+
+
+def image_to_pdf(caminhos_imagens, caminho_saida: str = None) -> str:
+    """Converte uma imagem (ou várias) em um único arquivo PDF — cada
+    imagem vira uma página, na ordem informada.
+
+    `caminhos_imagens` pode ser uma string (uma única imagem) ou uma
+    lista de strings (várias imagens, combinadas em um único PDF).
+
+    Retorna o caminho do PDF gerado.
+
+    Exemplo:
+        >>> image_to_pdf("foto.jpg")
+        'foto.pdf'
+        >>> image_to_pdf(["pagina1.jpg", "pagina2.jpg"], "documento.pdf")
+        'documento.pdf'
+    """
+    if isinstance(caminhos_imagens, str):
+        caminhos_imagens = [caminhos_imagens]
+
+    if not caminhos_imagens:
+        raise ValueError("Informe ao menos um caminho de imagem")
+
+    for caminho in caminhos_imagens:
+        if not os.path.isfile(caminho):
+            raise FileNotFoundError(f"Arquivo não encontrado: {caminho}")
+
+    try:
+        from PIL import Image
+    except ImportError as exc:
+        raise RuntimeError(
+            "Dependência 'Pillow' não instalada. Rode: pip install Pillow"
+        ) from exc
+
+    caminho_saida = caminho_saida or os.path.splitext(caminhos_imagens[0])[0] + ".pdf"
+    pasta_saida = os.path.dirname(os.path.abspath(caminho_saida))
+    os.makedirs(pasta_saida, exist_ok=True)
+
+    imagens = [Image.open(caminho).convert("RGB") for caminho in caminhos_imagens]
+    primeira, *restantes = imagens
+    primeira.save(caminho_saida, save_all=True, append_images=restantes)
+
+    return caminho_saida
