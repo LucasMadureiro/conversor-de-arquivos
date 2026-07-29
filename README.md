@@ -59,8 +59,15 @@ Pillow
 Instale com `pip install -r requirements.txt`.
 
 Além disso:
-- `docx_to_pdf` requer o **LibreOffice** instalado (`soffice` no PATH).
-- `pdf_to_images` requer o **Poppler** (`pdftoppm` no PATH) — no Ubuntu/Debian: `sudo apt install poppler-utils`; no Mac: `brew install poppler`.
+- `docx_to_pdf` requer o **LibreOffice** instalado (`soffice` no PATH)
+  **ou**, como alternativa automática, o **Microsoft Word** instalado
+  (Windows/Mac) com a dependência opcional `docx2pdf`:
+  ```bash
+  pip install docx2pdf
+  ```
+  A função detecta sozinha qual dos dois está disponível: tenta o
+  LibreOffice primeiro e, se não encontrar, cai para o Word via `docx2pdf`.
+- `pdf_to_images` requer o **Poppler** (`pdftoppm` no PATH) — no Ubuntu/Debian: `sudo apt install poppler-utils`; no Mac: `brew install poppler`. No Windows, baixe um build do Poppler (ex: `oschwartz10612/poppler-windows`) e adicione a pasta `bin` ao PATH.
 
 ## Rodando os testes
 
