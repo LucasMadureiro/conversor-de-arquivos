@@ -13,7 +13,7 @@ via `git submodule add`.
 from .documentos import docx_to_pdf, pdf_to_images
 from .tabulares import csv_to_json, csv_to_xlsx, markdown_to_html
 
-__version__ = "1.0.0"
+__version__ = "1.1.0"
 
 __all__ = [
     "docx_to_pdf",

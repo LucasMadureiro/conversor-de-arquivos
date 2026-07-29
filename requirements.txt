@@ -2,3 +2,7 @@ pdf2image>=1.16
 openpyxl>=3.1
 markdown>=3.5
 Pillow>=10.0
+
+# Opcional: só necessário se você NÃO tiver o LibreOffice instalado e
+# quiser que docx_to_pdf use o Microsoft Word (Windows/Mac apenas).
+# docx2pdf>=0.1.8
