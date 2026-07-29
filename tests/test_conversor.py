@@ -5,7 +5,15 @@ import tempfile
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
-from conversor import csv_to_json, csv_to_xlsx, markdown_to_html
+from conversor import csv_to_json, csv_to_xlsx, markdown_to_html, image_to_pdf, pdf_to_docx
+
+
+def _criar_imagem_temp(nome="conversor_teste_img.jpg"):
+    from PIL import Image
+    caminho = os.path.join(tempfile.gettempdir(), nome)
+    img = Image.new("RGB", (100, 100), color=(120, 180, 220))
+    img.save(caminho)
+    return caminho
 
 
 def _criar_csv_temp():
@@ -54,6 +62,39 @@ def test_csv_to_json_arquivo_inexistente():
         assert False, "deveria ter lançado FileNotFoundError"
     except FileNotFoundError:
         pass
+
+
+def test_image_to_pdf_uma_imagem():
+    caminho_img = _criar_imagem_temp()
+    saida = image_to_pdf(caminho_img)
+    assert os.path.isfile(saida)
+
+
+def test_image_to_pdf_multiplas_imagens():
+    img1 = _criar_imagem_temp("conversor_teste_img1.jpg")
+    img2 = _criar_imagem_temp("conversor_teste_img2.jpg")
+    saida = os.path.join(tempfile.gettempdir(), "conversor_teste_multi.pdf")
+    resultado = image_to_pdf([img1, img2], saida)
+    assert os.path.isfile(resultado)
+
+    from pypdf import PdfReader
+    leitor = PdfReader(resultado)
+    assert len(leitor.pages) == 2
+
+
+def test_image_to_pdf_arquivo_inexistente():
+    try:
+        image_to_pdf("nao_existe.jpg")
+        assert False, "deveria ter lançado FileNotFoundError"
+    except FileNotFoundError:
+        pass
+
+
+def test_pdf_to_docx():
+    caminho_img = _criar_imagem_temp("conversor_teste_pdf2docx.jpg")
+    caminho_pdf = image_to_pdf(caminho_img)
+    saida = pdf_to_docx(caminho_pdf)
+    assert os.path.isfile(saida)
 
 
 if __name__ == "__main__":
