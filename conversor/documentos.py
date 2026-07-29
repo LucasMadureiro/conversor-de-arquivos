@@ -6,8 +6,11 @@ import shutil
 
 
 def docx_to_pdf(caminho_docx: str, pasta_saida: str = None) -> str:
-    """Converte um arquivo .docx (ou .doc/.pptx/.xlsx) em PDF usando o
-    LibreOffice em modo headless.
+    """Converte um arquivo .docx (ou .doc/.pptx/.xlsx) em PDF.
+
+    Usa o **LibreOffice** (`soffice`) se estiver disponível no PATH.
+    Se não estiver, tenta usar o **Microsoft Word** instalado (via
+    `docx2pdf`, disponível apenas no Windows/Mac com Word instalado).
 
     Retorna o caminho do PDF gerado.
 
@@ -18,15 +21,19 @@ def docx_to_pdf(caminho_docx: str, pasta_saida: str = None) -> str:
     if not os.path.isfile(caminho_docx):
         raise FileNotFoundError(f"Arquivo não encontrado: {caminho_docx}")
 
-    if shutil.which("soffice") is None:
-        raise RuntimeError(
-            "LibreOffice ('soffice') não encontrado no PATH. "
-            "Instale o LibreOffice para usar esta função."
-        )
-
     pasta_saida = pasta_saida or os.path.dirname(os.path.abspath(caminho_docx)) or "."
     os.makedirs(pasta_saida, exist_ok=True)
 
+    nome_base = os.path.splitext(os.path.basename(caminho_docx))[0]
+    caminho_pdf = os.path.join(pasta_saida, f"{nome_base}.pdf")
+
+    if shutil.which("soffice") is not None:
+        return _converter_com_libreoffice(caminho_docx, pasta_saida, caminho_pdf)
+
+    return _converter_com_word(caminho_docx, caminho_pdf)
+
+
+def _converter_com_libreoffice(caminho_docx: str, pasta_saida: str, caminho_pdf: str) -> str:
     resultado = subprocess.run(
         ["soffice", "--headless", "--convert-to", "pdf", "--outdir", pasta_saida, caminho_docx],
         capture_output=True,
@@ -37,8 +44,30 @@ def docx_to_pdf(caminho_docx: str, pasta_saida: str = None) -> str:
     if resultado.returncode != 0:
         raise RuntimeError(f"Falha ao converter documento: {resultado.stderr}")
 
-    nome_base = os.path.splitext(os.path.basename(caminho_docx))[0]
-    caminho_pdf = os.path.join(pasta_saida, f"{nome_base}.pdf")
+    if not os.path.isfile(caminho_pdf):
+        raise RuntimeError("Conversão concluída, mas o PDF de saída não foi encontrado.")
+
+    return caminho_pdf
+
+
+def _converter_com_word(caminho_docx: str, caminho_pdf: str) -> str:
+    try:
+        from docx2pdf import convert
+    except ImportError as exc:
+        raise RuntimeError(
+            "Nem o LibreOffice ('soffice') nem a dependência 'docx2pdf' foram encontrados. "
+            "Instale o LibreOffice (recomendado, multiplataforma) OU, se você tem o "
+            "Microsoft Word instalado (Windows/Mac), rode: pip install docx2pdf"
+        ) from exc
+
+    try:
+        convert(caminho_docx, caminho_pdf)
+    except Exception as exc:
+        raise RuntimeError(
+            f"Falha ao converter usando o Microsoft Word: {exc}. "
+            "Confirme que o Word está instalado e que nenhum diálogo do Word "
+            "está aberto esperando confirmação."
+        ) from exc
 
     if not os.path.isfile(caminho_pdf):
         raise RuntimeError("Conversão concluída, mas o PDF de saída não foi encontrado.")
